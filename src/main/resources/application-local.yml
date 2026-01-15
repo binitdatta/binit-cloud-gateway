@@ -1,0 +1,64 @@
+server:
+  port: 30047
+
+spring:
+  application:
+    name: mygateway
+  security:
+    oauth2:
+      client:
+        registration:
+          multitannt-realm-1:
+            client-id: multitenant-client
+            client-secret: 79eseSO0tkkcIuUulMgt8p0p9PSuG8yf
+            scope: openid,profile,email
+            provider: multitannt-realm-1
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            authorization-grant-type: authorization_code
+
+          multitannt-realm-2:
+            client-id: multitenant-client
+            client-secret: rgruPVs168xhqgSDZoUqkRjUr6mxUUcS
+            scope: openid,profile,email
+            provider: multitannt-realm-2
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            authorization-grant-type: authorization_code
+
+        default-client-registration-id: multitannt-realm-1
+        provider:
+          multitannt-realm-1:
+            issuer-uri: http://0.0.0.0:8080/realms/multitannt-realm-1
+          multitannt-realm-2:
+            issuer-uri: http://0.0.0.0:8080/realms/multitannt-realm-2
+
+path:
+  ui-context-path:
+    app1: "/inventory"
+    app2: "/orders"
+
+tenant:
+  oauth2:
+    provider:
+      multitannt-realm-1:
+        issuer-uri: http://0.0.0.0:8080/realms/multitannt-realm-1
+      multitannt-realm-2:
+        issuer-uri: http://0.0.0.0:8080/realms/multitannt-realm-2
+    tokenUri:
+      multitenant-realm-1: http://0.0.0.0:8080/realms/multitannt-realm-1/protocol/openid-connect/token
+      multitenant-realm-2: http://0.0.0.0:8080/realms/multitannt-realm-2/protocol/openid-connect/token
+    clientId:
+      multitenant-realm-1: multitenant-client
+      multitenant-realm-2: multitenant-client
+    clientSecret:
+      multitenant-realm-1: 79eseSO0tkkcIuUulMgt8p0p9PSuG8yf
+      multitenant-realm-2: rgruPVs168xhqgSDZoUqkRjUr6mxUUcS
+
+manh:
+  security:
+    admin:
+      username:
+        multitenant-realm-1: binitdatta
+        multitenant-realm-2: binitdatta
+      password:
+        multitenant-realm-1: password
+        multitenant-realm-2: password

@@ -1,0 +1,66 @@
+server:
+  port: 30047
+
+spring:
+  application:
+    name: mygateway
+  security:
+    oauth2:
+      client:
+        registration:
+          multitenant-realm-1:
+            client-id: authserver.1.0.0
+            client-secret: 8avlTRknZkg76I20
+            scope: openid, profile, email
+            provider: multitenant-realm-1
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            authorization-grant-type: authorization_code
+
+          multitenant-realm-2:
+            client-id: authserver.1.0.0
+            client-secret: 8avlTRknZkg76I20
+            scope: openid, profile, email
+            provider: multitenant-realm-2
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            authorization-grant-type: authorization_code
+
+        default-client-registration-id: multitenant-realm-1
+
+        provider:
+          multitenant-realm-1:
+            issuer-uri: https://tenant01-auth.cp.manh.cloud/auth/realms/maactive
+          multitenant-realm-2:
+            issuer-uri: https://tenant02-auth.cp.manh.cloud/auth/realms/maactive
+
+path:
+  ui-context-path:
+    app1: "/inventory"
+    app2: "/orders"
+
+tenant:
+  oauth2:
+    tokenUri:
+      multitenant-realm-1: https://tenant01-auth.cp.manh.cloud/auth/realms/maactive/protocol/openid-connect/token
+      multitenant-realm-2: https://tenant02-auth.cp.manh.cloud/auth/realms/maactive/protocol/openid-connect/token
+    clientId:
+      multitenant-realm-1: authserver.1.0.0
+      multitenant-realm-2: authserver.1.0.0
+    clientSecret:
+      multitenant-realm-1: 8avlTRknZkg76I20
+      multitenant-realm-2: 8avlTRknZkg76I20
+
+manh:
+  security:
+    admin:
+      username:
+        multitenant-realm-1: mtStackUser1
+        multitenant-realm-2: binitdatta
+      password:
+        multitenant-realm-1: kings1331B@
+        multitenant-realm-2: kings1331B@
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.security.oauth2: DEBUG
+    org.springframework.web: DEBUG
